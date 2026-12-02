@@ -33,7 +33,7 @@
   fields().forEach(f => { if (draft[f.name]) f.value = draft[f.name]; });
   let t;
   form.addEventListener('input', e => {
-    const q = e.target.closest('.q'); if (q) q.classList.remove('err');
+    const q = e.target.closest('.q'); if (q) { q.classList.remove('err'); q.querySelector('.no-paste')?.remove(); }
     updateCounter(e.target);
     clearTimeout(t);
     t = setTimeout(() => {
@@ -50,7 +50,6 @@
     let n = q.querySelector('.no-paste');
     if (!n) { n = document.createElement('p'); n.className = 'no-paste'; n.setAttribute('role', 'status'); q.querySelector('div').appendChild(n); }
     n.textContent = 'Nice try. Pasting is off here, so type it out: your words, your keys.';
-    clearTimeout(n._t); n._t = setTimeout(() => n.remove(), 4000);
   }
   ['paste', 'drop'].forEach(ev => form.addEventListener(ev, e => { if (typed(e.target)) { e.preventDefault(); nudge(e.target); } }));
   form.addEventListener('contextmenu', e => { if (typed(e.target)) { e.preventDefault(); nudge(e.target); } });
