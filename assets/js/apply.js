@@ -12,6 +12,15 @@
   const savedNote = form.querySelectorAll('.saved');
   const KEY = 'wpb-apply-' + (form.dataset.key || 'default');
   let current = 0;
+  // Admin preview: add ?preview to the address to click through every part
+  // without answering. Sending is switched off so nothing reaches the responses.
+  const preview = new URLSearchParams(location.search).has('preview');
+  if (preview) {
+    const b = document.createElement('p');
+    b.className = 'preview-banner';
+    b.textContent = 'Preview mode: you can move through every part without answering. Sending is off.';
+    document.body.prepend(b);
+  }
 
   // ---- drafts: answers stay on this device until submitted ----
   const store = {
@@ -51,6 +60,7 @@
     if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
   }
   function valid(part) {
+    if (preview) return true;
     let ok = true, first = null;
     part.querySelectorAll('.q').forEach(q => {
       const f = q.querySelector('input,textarea');
@@ -78,6 +88,7 @@
   // ---- submit to Google Form ----
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (preview) { const s = form.querySelector('.send-err'); s.textContent = 'Preview mode: sending is off. Open the page without ?preview to apply for real.'; s.style.display = 'block'; return; }
     if (!valid(parts[current])) return;
     const btn = form.querySelector('button[type=submit]');
     const err = form.querySelector('.send-err');

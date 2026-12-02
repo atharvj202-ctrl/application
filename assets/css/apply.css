@@ -119,3 +119,5 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .nav .btn{width:100%}
   .receipt{padding:28px 20px}
 }
+
+.preview-banner{margin:0;background:var(--tag);color:var(--ink);font-family:var(--mono);font-size:14px;text-align:center;padding:10px 16px}

@@ -15,6 +15,10 @@ Each page sends its answers to a Google Form in Atharv's Google Drive. Nobody fi
 - Click **Link to Sheets** in that tab to get every application in a spreadsheet.
 - In Responses, use the ⋮ menu, then **Get email notifications for new responses**, to get an email each time someone applies.
 
+## Previewing a form
+
+Add `?preview` to any application link, for example `apply.whypeoplebuy.xyz/creative-writers/?preview`, to click through every part without answering. Sending is switched off in preview, so nothing reaches the responses.
+
 ## Adding a new role
 
 1. Create a Google Form in Drive with one **Paragraph** question per field, plus a first question called **Role**. Make no question required, and publish it to "Anyone with the link".
