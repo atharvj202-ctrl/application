@@ -42,6 +42,23 @@
     }, 400);
   });
 
+  // ---- type-only answers: no paste, drop or right-click in answer boxes ----
+  // A box can opt out with data-allow-paste (e.g. the links field).
+  const typed = el => el && el.matches && el.matches('input[name^="entry."],textarea[name^="entry."]') && !el.hasAttribute('data-allow-paste');
+  function nudge(el) {
+    const q = el.closest('.q'); if (!q) return;
+    let n = q.querySelector('.no-paste');
+    if (!n) { n = document.createElement('p'); n.className = 'no-paste'; n.setAttribute('role', 'status'); q.querySelector('div').appendChild(n); }
+    n.textContent = 'Nice try. Pasting is off here, so type it out: your words, your keys.';
+    clearTimeout(n._t); n._t = setTimeout(() => n.remove(), 4000);
+  }
+  ['paste', 'drop'].forEach(ev => form.addEventListener(ev, e => { if (typed(e.target)) { e.preventDefault(); nudge(e.target); } }));
+  form.addEventListener('contextmenu', e => { if (typed(e.target)) { e.preventDefault(); nudge(e.target); } });
+  form.addEventListener('beforeinput', e => {
+    if (typed(e.target) && /^insert(FromPaste|FromDrop|ReplacementText|FromYank)$/.test(e.inputType)) { e.preventDefault(); nudge(e.target); }
+  });
+  fields().forEach(f => { if (typed(f)) f.setAttribute('autocomplete', f.getAttribute('autocomplete') || 'off'); });
+
   // ---- character counters ----
   function updateCounter(f) {
     const c = f && f.dataset.max && document.getElementById(f.id + '-count');
